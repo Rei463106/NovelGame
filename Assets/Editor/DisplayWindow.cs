@@ -1,15 +1,17 @@
 using UnityEditor;
 
-/// <summary>新しいウィンドウを開くだけ</summary>
-public class DisplayWindow : EditorWindow
+namespace NovelEditer
 {
-    private IWindow _displayW;
-
-    public void Set(IWindow win) => _displayW = win;
-
-    private void OnGUI()
+    /// <summary>新しいウィンドウを開くだけ</summary>
+    public class DisplayWindow : EditorWindow
     {
-        if (_displayW != null)
-            _displayW.Display();
+        private IWindow _displayW;
+
+        public void Set(IWindow win) => _displayW = win;
+
+        private void OnGUI() => _displayW?.Display();
+
+        private void OnDestroy() => _displayW?.Destroy();
     }
 }
+
